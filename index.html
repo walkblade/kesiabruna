@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amor ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe3e3, #fbc5c5, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            color: #4a0e17;
+            overflow: hidden;
+        }
+ 
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+ 
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 35px 25px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            max-width: 450px;
+            width: 90%;
+            z-index: 2;
+        }
+ 
+        .message {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 500;
+            font-style: italic;
+        }
+ 
+        .clock-box {
+            background: rgba(245, 87, 108, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px dashed #f5576c;
+        }
+ 
+        .clock-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #f5576c;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+ 
+        .time {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #d12e49;
+            letter-spacing: 1px;
+        }
+ 
+        /* Corações flutuantes de fundo */
+        .heart {
+            position: absolute;
+            color: rgba(245, 87, 108, 0.4);
+            font-size: 20px;
+            animation: float Up 6s linear infinite;
+            bottom: -20px;
+            z-index: 1;
+        }
+ 
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+ 
+    <div class="container">
+        <div class="message">
+            "Eu te amo com tudo o que tenho, mas não se esqueça de guardar um pouco desse carinho para si mesma. Cuide do seu coração com a mesma intensidade que eu cuido de você." ❤️
+        </div>
+        
+        <div class="clock-box">
+            <div class="clock-label">Cada segundo ao seu lado</div>
+            <div class="time" id="clock">00:00:00</div>
+        </div>
+    </div>
+ 
+    <script>
+        // Relógio ativo
+        function updateClock() {
+            const clockElement = document.getElementById('clock');
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            clockElement.textContent = `${hours}:${minutes}:${seconds}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+ 
+        // Gerador de corações flutuantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            document.body.appendChild(heart);
+ 
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+ 
+</body>
+</html>
